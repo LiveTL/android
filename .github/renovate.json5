@@ -23,5 +23,10 @@
                 'com.google.devtools.ksp{/,}**',
             ],
         },
+        {
+            description: 'Automerge non-major updates',
+            matchUpdateTypes: ['minor', 'patch'],
+            automerge: true,
+        },
     ],
 }
