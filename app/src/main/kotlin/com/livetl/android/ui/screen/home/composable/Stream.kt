@@ -74,8 +74,7 @@ fun Stream(
                 modifier = Modifier
                     .fillMaxHeight()
                     .aspectRatio(1f)
-                    .clip(CircleShape)
-                    .blur(2.dp),
+                    .clip(CircleShape),
             )
 
             Column(

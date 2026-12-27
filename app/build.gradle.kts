@@ -13,13 +13,14 @@ plugins {
 val appPackageName = "com.livetl.android"
 
 android {
-    compileSdk = 37
+    compileSdk = libsVersionFor("compileSdk").toInt()
+    compileSdkMinor = libsVersionFor("compileSdkMinor").toInt()
     namespace = appPackageName
 
     defaultConfig {
         applicationId = appPackageName
-        minSdk = 28
-        targetSdk = 37
+        minSdk = libsVersionFor("minSdk").toInt()
+        targetSdk = libsVersionFor("targetSdk").toInt()
         versionCode = 305
         versionName = "9.2.1"
     }
@@ -146,3 +147,9 @@ tasks {
         }
     }
 }
+
+private fun Project.libs(): VersionCatalog = extensions
+    .getByType<VersionCatalogsExtension>()
+    .named("libs")
+
+private fun Project.libsVersionFor(alias: String): String = libs().findVersion(alias).get().requiredVersion
